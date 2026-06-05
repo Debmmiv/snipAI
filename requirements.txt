@@ -1,0 +1,7 @@
+PyQt6
+mss
+Pillow
+keyboard
+pystray
+requests
+pyinstaller
