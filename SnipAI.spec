@@ -1,38 +1,34 @@
-# -*- mode: python ; coding: utf-8 -*-
+# Build with:  pyinstaller snipai.spec
+# Produces dist/SnipAI.exe (one file, no console window).
+from PyInstaller.utils.hooks import collect_submodules
 
+hidden = (
+    collect_submodules("winrt")            # Windows OCR projection (loaded dynamically)
+    + ["keyring.backends.Windows", "pytesseract"]
+)
 
 a = Analysis(
-    ['main.py'],
-    pathex=[],
+    ["src/snipai/__main__.py"],
+    pathex=["src"],
     binaries=[],
     datas=[],
-    hiddenimports=[],
+    hiddenimports=hidden,
     hookspath=[],
-    hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=["tkinter"],
     noarchive=False,
-    optimize=0,
 )
 pyz = PYZ(a.pure)
-
 exe = EXE(
     pyz,
     a.scripts,
     a.binaries,
     a.datas,
     [],
-    name='SnipAI',
+    name="SnipAI",
     debug=False,
-    bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
-    upx_exclude=[],
+    upx=False,
     runtime_tmpdir=None,
     console=False,
-    disable_windowed_traceback=False,
-    argv_emulation=False,
-    target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
 )

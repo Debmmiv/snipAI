@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snipai"
+version = "0.2.0"
+description = "Snip any text on screen and get an AI summary (Windows)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.6",
+    "mss>=9.0",
+    "Pillow>=10.0",
+    "keyboard>=0.13.5",
+    "requests>=2.31",
+    "platformdirs>=4.0",
+    "keyring>=24.0",
+    "python-dotenv>=1.0",
+    "winrt-runtime>=2.0; sys_platform == 'win32'",
+    "winrt-Windows.Foundation>=2.0; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections>=2.0; sys_platform == 'win32'",
+    "winrt-Windows.Globalization>=2.0; sys_platform == 'win32'",
+    "winrt-Windows.Graphics.Imaging>=2.0; sys_platform == 'win32'",
+    "winrt-Windows.Media.Ocr>=2.0; sys_platform == 'win32'",
+    "winrt-Windows.Storage.Streams>=2.0; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+tesseract = ["pytesseract>=0.3.10"]
+dev = ["pyinstaller>=6.0", "pytest>=8.0"]
+
+[project.gui-scripts]
+snipai = "snipai.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

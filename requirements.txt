@@ -1,7 +1,22 @@
-PyQt6
-mss
-Pillow
-keyboard
-pystray
-requests
-pyinstaller
+# Runtime dependencies. After your first working install, run `pip freeze > requirements.lock`
+# to pin exact versions for reproducible builds.
+PyQt6>=6.6
+mss>=9.0
+Pillow>=10.0
+keyboard>=0.13.5
+requests>=2.31
+platformdirs>=4.0
+keyring>=24.0
+python-dotenv>=1.0
+
+# Windows built-in OCR (WinRT projection)
+winrt-runtime>=2.0; sys_platform == "win32"
+winrt-Windows.Foundation>=2.0; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=2.0; sys_platform == "win32"
+winrt-Windows.Globalization>=2.0; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging>=2.0; sys_platform == "win32"
+winrt-Windows.Media.Ocr>=2.0; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=2.0; sys_platform == "win32"
+
+# Optional OCR fallback (also install the Tesseract program itself):
+# pytesseract>=0.3.10
